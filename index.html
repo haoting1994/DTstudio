@@ -10,7 +10,7 @@
     --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
     --accent: #e8720c; --accent2: #c45e08;
     --blue: #3a8fd4; --red: #d04040;
-    --radius: 10px; --radius-sm: 6px;
+    --radius: 6px; --radius-sm: 6px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: #eee; min-height: 100vh; }
@@ -407,6 +407,30 @@
     .gallery-slide img { max-height: 300px; object-fit: cover; object-position: center; }
     .light-tag .tag-val { font-size: 10px; }
   }
+
+  /* ── 圖片上傳日期 ── */
+  .img-date { position: absolute; left: 8px; bottom: 6px; font-size: 10px; letter-spacing: 0.04em; color: #fff; opacity: 0.45; text-shadow: 0 1px 3px rgba(0,0,0,0.9); pointer-events: none; font-variant-numeric: tabular-nums; }
+
+  /* ── 臨時場景 ── */
+  .stab.temp { color: #a8567c; }
+  .stab.temp:hover { color: #f28bbd; }
+  .stab.temp.active { color: #f062a6; border-bottom-color: #f062a6; font-weight: 500; }
+  .temp-count { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; border-radius: 8px; background: rgba(240,98,166,0.2); color: #f062a6; font-size: 10px; line-height: 16px; text-align: center; }
+  .temp-add-btn { background: none; border: 1px dashed rgba(240,98,166,0.55); color: #f062a6; border-radius: var(--radius-sm); padding: 8px 16px; font-size: 12px; font-family: inherit; cursor: pointer; margin-bottom: 14px; }
+  .temp-add-btn:hover { background: rgba(240,98,166,0.1); }
+  .temp-card { background: #333; border: 1px solid rgba(240,98,166,0.3); border-left: 3px solid #f062a6; border-radius: var(--radius); padding: 14px; margin-bottom: 16px; }
+  .temp-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .temp-head input, .temp-head select { background: #2a2a2a; border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 6px 8px; color: #eee; font-size: 12px; font-family: inherit; outline: none; color-scheme: dark; }
+  .temp-head .temp-name { flex: 1; min-width: 160px; font-size: 14px; font-weight: 700; }
+  .temp-head input:focus, .temp-head select:focus { border-color: #f062a6; }
+  .temp-card .gallery-slide { width: 48%; }
+  .temp-card .gallery-add-slide { min-height: 140px; }
+  .temp-card .gallery-add-slide:hover, .temp-card .gallery-add-slide.drag-over { border-color: #f062a6; color: #f062a6; background: rgba(240,98,166,0.06); }
+  .temp-empty { color: #666; font-size: 13px; padding: 8px 0; }
+  @media (max-width: 900px) { .temp-card .gallery-slide { width: 80%; } }
+  .brand-row { display: flex; align-items: flex-end; gap: 7px; margin-bottom: 4px; }
+  .brand-logo { width: 100px; height: auto; display: block; }
+  .brand-ver { color: #888; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.03em; }
 </style>
 </head>
 <body>
@@ -419,8 +443,11 @@
 <div class="app">
   <div class="sidebar">
     <div class="sidebar-header">
-      <h1 style="color:var(--accent);font-size:13px;font-weight:600;letter-spacing:0.08em">DIGITIMES</h1>
-      <p style="font-size:11px;color:#888;letter-spacing:0.06em;text-transform:uppercase;margin-top:2px">Studio Playbook</p>
+      <div class="brand-row">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="DIGITIMES">
+        <span class="brand-ver">V8.1</span>
+      </div>
+      <p style="font-size:10px;color:#fff;letter-spacing:0.06em;text-transform:uppercase;margin-top:2px">Studio Playbook</p>
       <div class="sync-status">
         <span class="sync-dot" id="syncDot"></span>
         <span id="syncText">連線中…</span>
@@ -482,6 +509,30 @@ function setSyncStatus(state, text) {
   sp.textContent = text;
 }
 
+// ── 輸入中不重繪 ──
+// 同步回傳時若正在打字，先不重建主畫面（避免游標跳掉），離開欄位後再更新
+let pendingRender = false, pointerDown = false;
+function isTyping() {
+  const a = document.activeElement;
+  return !!a && !!a.closest('#mainArea') && a.matches('textarea, input:not([type=checkbox]):not([type=range]):not([type=file])');
+}
+function renderFromSync() {
+  if (!isTyping()) { pendingRender = false; render(); return; }
+  pendingRender = true;
+  renderNav(); renderMobileNav();
+}
+function flushRender() {
+  // 等點擊事件完成後再重繪，避免按鈕在按下時被換掉
+  setTimeout(() => {
+    if (!pendingRender || pointerDown || isTyping()) return;
+    pendingRender = false;
+    renderMain();
+  }, 0);
+}
+document.addEventListener('pointerdown', () => { pointerDown = true; }, true);
+['pointerup','pointercancel'].forEach(t => document.addEventListener(t, () => { pointerDown = false; flushRender(); }, true));
+document.addEventListener('focusout', flushRender);
+
 // ── OFFLINE FALLBACK ──
 const LS_KEY = 'dt_studio_offline';
 let isOffline = false;
@@ -530,7 +581,7 @@ onSnapshot(colRef(), snap => {
   saveToLocal();
   document.getElementById('loadingOverlay').classList.add('hidden');
   setSyncStatus('online', '已同步');
-  render();
+  renderFromSync();
 }, err => {
   console.error('Firestore error:', err);
   isOffline = true;
@@ -733,8 +784,9 @@ function renderMain() {
       <div class="stab ${activeTab==='camera'?'active':''}" onclick="setActiveTab('camera');renderMain()">攝影機設定</div>
       <div class="stab ${activeTab==='onair'?'active':''}" onclick="setActiveTab('onair');renderMain()">上線畫面</div>
       <div class="stab ${activeTab==='production'?'active':''}" onclick="setActiveTab('production');renderMain()">節目流程</div>
+      <div class="stab temp ${activeTab==='temp'?'active':''}" onclick="setActiveTab('temp');renderMain()">臨時場景${(p.tempScenes||[]).length?`<span class="temp-count">${p.tempScenes.length}</span>`:''}</div>
     </div>
-    ${activeTab==='scene'?renderScene(p):activeTab==='camera'?renderCamera(p):activeTab==='onair'?renderOnair(p):renderProduction(p)}`;
+    ${activeTab==='scene'?renderScene(p):activeTab==='camera'?renderCamera(p):activeTab==='onair'?renderOnair(p):activeTab==='temp'?renderTemp(p):renderProduction(p)}`;
   // 等 DOM 更新後夾回超出邊界的標籤
   if (activeTab === 'scene') requestAnimationFrame(() => clampTags(p.id));
 }
@@ -799,6 +851,7 @@ function renderScene(p) {
   const slides = p.sceneImgs.map((img,si)=>`
     <div class="gallery-slide" id="sceneZone${p.id}_${si}">
       <img src="${img.src}" draggable="false">
+      ${dateStamp(img.src)}
       ${si===0 ? tags : ''}
       <button class="slide-close" onclick="removeSceneImg(${p.id},${si})">✕</button>
       <div class="slide-label">
@@ -988,7 +1041,7 @@ function renderCamera(p) {
         ondragleave="this.classList.remove('drag-over')"
         ondrop="this.classList.remove('drag-over');dropCamFile(event,${p.id},${i})">
         ${c.img
-          ? `<img src="${c.img}"><span class="img-change-btn" onclick="event.stopPropagation();document.getElementById('camFile${p.id}_${i}').click()">更換圖片</span>`
+          ? `<img src="${c.img}">${dateStamp(c.img)}<span class="img-change-btn" onclick="event.stopPropagation();document.getElementById('camFile${p.id}_${i}').click()">更換圖片</span>`
           : `<div class="cam-img-hint"><span>＋</span><span>拖放或點擊上傳</span></div>`}
       </div>
       <input type="file" accept="image/*" id="camFile${p.id}_${i}" style="display:none" onchange="handleCamImg(${p.id},${i},this)">
@@ -1053,7 +1106,7 @@ function renderOnair(p) {
         ondragleave="this.classList.remove('drag-over')"
         ondrop="this.classList.remove('drag-over');dropOnairFile(event,${p.id},${i})">
         ${img.src
-          ? `<img src="${img.src}"><span class="img-change-btn" onclick="event.stopPropagation();document.getElementById('onairFile${p.id}_${i}').click()">更換圖片</span>`
+          ? `<img src="${img.src}">${dateStamp(img.src)}<span class="img-change-btn" onclick="event.stopPropagation();document.getElementById('onairFile${p.id}_${i}').click()">更換圖片</span>`
           : `<div class="onair-hint"><span>🎬</span><span>拖放或點擊上傳</span></div>`}
       </div>
       <input type="file" accept="image/*" id="onairFile${p.id}_${i}" style="display:none"
@@ -1170,6 +1223,110 @@ function toggleAudio(id, opt) {
   if (idx >= 0) p.audioOpts.splice(idx, 1);
   else p.audioOpts.push(opt);
   renderMain(); debouncedSave(p);
+}
+
+// ── 圖片上傳日期 ──
+// Cloudinary 網址中的 v1234567890 是上傳時間戳，舊圖片也能直接顯示
+function imgDate(url) {
+  const m = /\/upload\/(?:[^/]+\/)*?v(\d{10})\//.exec(url || '');
+  if (!m) return '';
+  const d = new Date(Number(m[1]) * 1000);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+function dateStamp(url) {
+  const t = imgDate(url);
+  return t ? `<span class="img-date">${t}</span>` : '';
+}
+
+// ── 臨時場景 ──
+const TEMP_TYPES = ['場勘','預設場景','來賓場景'];
+function getTemp(pid, sid) { return (getP(pid)?.tempScenes || []).find(s => s.id === sid); }
+
+function renderTemp(p) {
+  const cards = (p.tempScenes || []).map(s => `
+    <div class="temp-card">
+      <div class="temp-head">
+        <input class="temp-name" value="${esc(s.name)}" placeholder="場景名稱（例：來賓 王總、A 會議室場勘）"
+          oninput="setTempField(${p.id},${s.id},'name',this.value)">
+        <select onchange="setTempField(${p.id},${s.id},'type',this.value)">
+          ${TEMP_TYPES.map(t=>`<option ${s.type===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+        <input type="date" value="${esc(s.date)}" onchange="setTempField(${p.id},${s.id},'date',this.value)">
+        <button class="btn btn-danger" onclick="removeTempScene(${p.id},${s.id})">刪除</button>
+      </div>
+      <div class="gallery-slider">
+        ${(s.imgs||[]).map((src,i)=>`
+          <div class="gallery-slide">
+            <img src="${src}" draggable="false">
+            ${dateStamp(src)}
+            <button class="slide-close" onclick="removeTempImg(${p.id},${s.id},${i})">✕</button>
+          </div>`).join('')}
+        <div class="gallery-add-slide"
+          onclick="document.getElementById('tempFile${s.id}').click()"
+          ondragover="event.preventDefault();this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="this.classList.remove('drag-over');dropTempFiles(event,${p.id},${s.id})">
+          <span>＋</span><span>拖放或點擊</span><span style="font-size:10px;color:#555">新增圖片</span>
+        </div>
+      </div>
+      <input type="file" accept="image/*" multiple id="tempFile${s.id}" style="display:none"
+        onchange="addTempImgs(${p.id},${s.id},this.files)">
+      <textarea class="note-area" rows="3" placeholder="燈位、機位、來賓需求、場勘注意事項…"
+        oninput="setTempField(${p.id},${s.id},'note',this.value)">${esc(s.note)}</textarea>
+    </div>`).join('');
+
+  return `<div class="panel active">
+    <div class="sec-label">臨時場景</div>
+    <button class="temp-add-btn" onclick="addTempScene(${p.id})">＋ 新增臨時場景</button>
+    ${cards || '<div class="temp-empty">尚無臨時場景。場勘、預設場景、不同來賓的場景變動都記在這裡。</div>'}
+  </div>`;
+}
+function addTempScene(pid) {
+  const p = getP(pid);
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if (!p.tempScenes) p.tempScenes = [];
+  p.tempScenes.unshift({ id: Date.now(), name: '', type: '場勘', date: today, note: '', imgs: [] });
+  renderMain(); saveProgram(p);
+}
+function removeTempScene(pid, sid) {
+  if (!confirm2(`刪除臨時場景「${getTemp(pid,sid)?.name || '未命名'}」`)) return;
+  const p = getP(pid);
+  p.tempScenes = p.tempScenes.filter(s => s.id !== sid);
+  renderMain(); saveProgram(p);
+}
+function setTempField(pid, sid, field, val) {
+  const s = getTemp(pid, sid); if (!s) return;
+  s[field] = val;
+  debouncedSave(getP(pid));
+}
+async function addTempImgs(pid, sid, fileList) {
+  const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  setSyncStatus('saving', `上傳 ${files.length} 張圖片中…`);
+  try {
+    const urls = [];
+    for (let i = 0; i < files.length; i++) {
+      toast(`上傳第 ${i+1}/${files.length} 張…`);
+      urls.push(await uploadToCloud(await compressImg(files[i], 1400, 0.85)));
+    }
+    // 上傳期間資料可能已被同步更新，完成後才取最新物件
+    const s = getTemp(pid, sid); if (!s) return;
+    s.imgs = [...(s.imgs||[]), ...urls];
+    renderMain(); saveProgram(getP(pid));
+  } catch(e) {
+    setSyncStatus('error', '圖片上傳失敗');
+    toast('上傳失敗：' + (e.message || e.code));
+  }
+}
+function dropTempFiles(event, pid, sid) {
+  event.preventDefault();
+  addTempImgs(pid, sid, event.dataTransfer.files);
+}
+function removeTempImg(pid, sid, idx) {
+  if (!confirm2('刪除這張臨時場景圖片')) return;
+  getTemp(pid, sid).imgs.splice(idx, 1);
+  renderMain(); saveProgram(getP(pid));
 }
 
 // ── IMAGE COMPRESS ──
@@ -1387,7 +1544,8 @@ async function handleOnairImg(id, idx, input) {
   } catch(e) { setSyncStatus('error','上傳失敗'); toast('上傳失敗：' + e.message); }
 }
 
-async function dropOnairFile(id, idx, event) {
+async function dropOnairFile(event, id, idx) {
+  event.preventDefault();
   const file = Array.from(event.dataTransfer.files).find(f => f.type.startsWith('image/'));
   if (!file) return;
   await handleOnairImg(id, idx, { files: [file] });
@@ -1645,6 +1803,7 @@ window.renderProduction = renderProduction;
 window.setProdFormat   = setProdFormat;
 window.toggleAudio     = toggleAudio;
 window.render         = render;
+Object.assign(window, { addTempScene, removeTempScene, setTempField, addTempImgs, dropTempFiles, removeTempImg });
 // activeTab / activeId: 讓 inline handler 讀寫時透過函式操作 module 變數
 window.setActiveTab   = v => { activeTab = v; };
 window.setActiveId    = v => { activeId  = v; };
